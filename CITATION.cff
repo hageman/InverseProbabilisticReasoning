@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite this repository and the associated manuscript when available."
+title: "Inverse Probabilistic Reasoning in Genotype–Phenotype Bayesian Networks"
+type: software
+authors:
+  - family-names: "Hageman Blair"
+    given-names: "Rachael"
+version: "0.1.0"
+license: MIT
+abstract: >-
+  Standalone R functions for sparse graphical screening and analytic
+  optimization of continuous observational evidence in conditional Gaussian
+  Bayesian networks, with toy and yeast eQTL reproduction examples.
+keywords:
+  - Bayesian networks
+  - conditional Gaussian
+  - genetics
+  - inverse probabilistic reasoning
+  - evidence optimization
