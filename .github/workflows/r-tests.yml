@@ -1,0 +1,30 @@
+
+name: R reproducibility tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: 'release'
+          use-public-rspm: true
+
+      - name: Install bnlearn
+        run: Rscript -e 'install.packages("bnlearn", repos="https://cloud.r-project.org")'
+
+      - name: Run core tests
+        run: Rscript -e 'source("tests/test_core.R")'
+
+      - name: Reproduce yeast Table 1
+        run: Rscript -e 'source("Getting_Started_Yeast.R")'
